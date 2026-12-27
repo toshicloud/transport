@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+license = "Apache-2.0 OR MIT"
+authors = ["Toshi contributors"]
+repository = "https://github.com/toshicloud/transport"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+correctness = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+style = { level = "warn", priority = -1 }
+
+[workspace.dependencies]
+bytes = "1"
+connectrpc = { version = "0.9.1", default-features = false, features = ["json", "server"] }
+http = "1"
+http-body = "1"
+hyper = { version = "1", features = ["server", "client", "http2"] }
+hyper-util = { version = "0.1", features = ["service", "tokio"] }
+tokio = { version = "1", default-features = false, features = ["rt", "sync", "time", "net", "io-util", "macros"] }

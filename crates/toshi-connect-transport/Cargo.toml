@@ -1,0 +1,24 @@
+[package]
+name = "toshi-connect-transport"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = true
+description = "Connect, gRPC, and HTTP/2 serve and dial transport helpers over TCP and Unix domain sockets."
+keywords = ["connect", "grpc", "http2", "hyper", "transport"]
+categories = ["network-programming", "asynchronous"]
+
+[lints]
+workspace = true
+
+[dependencies]
+bytes = { workspace = true }
+connectrpc = { workspace = true }
+http = { workspace = true }
+http-body = { workspace = true }
+hyper = { workspace = true }
+hyper-util = { workspace = true }
+tokio = { workspace = true }
